@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 
 import 'screens/splash_screen.dart';
@@ -227,6 +228,21 @@ Future<void> main() async {
   runApp(const MusicOrganizerApp());
 }
 
+/// Sur ordinateur, Flutter refuse par defaut de faire defiler a la souris :
+/// seuls le doigt et le pave tactile sont acceptes. Les bandeaux de filtres
+/// deviendraient alors inatteignables des que les puces depassent l'ecran.
+class AppScrollBehavior extends MaterialScrollBehavior {
+  const AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => const {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.trackpad,
+      };
+}
+
 class MusicOrganizerApp extends StatelessWidget {
   const MusicOrganizerApp({super.key});
 
@@ -254,8 +270,9 @@ class MusicOrganizerApp extends StatelessWidget {
     );
 
     return MaterialApp(
-      title: 'MediaItem Organizer',
+      title: 'Music Organizer',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const AppScrollBehavior(),
       theme: base.copyWith(
         bottomSheetTheme:
             BottomSheetThemeData(backgroundColor: Palette.surface),
